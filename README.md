@@ -1,10 +1,10 @@
-# mod-guild-levels 2.0.1
+# mod-guild-levels 2.0.2
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.0.1-green)](https://github.com/EvilTactician/mod-guild-levels)
+[![Version](https://img.shields.io/badge/Version-2.0.2-green)](https://github.com/EvilTactician/mod-guild-levels)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 </div>
@@ -129,7 +129,9 @@ level, dungeon and raid bosses killed by a guild group, epic items members loote
 or crafted, and achievements members earned. Bots' loot and achievements stay out unless
 `GuildLevels.News.Bots` is on. The same member looting or crafting the same item again within an
 hour adds nothing new. Items a master looter hands out don't show: the core gives them out without
-a script hook. It keeps the newest `GuildLevels.News.Keep` items (100) and deletes older ones. The
+a script hook. With [mod-guild-garden](https://github.com/EvilTactician/mod-guild-garden)
+installed, garden items (seeds, Garden Sap, fertilisers) stay out: its seeds take a quality colour
+per tier, so most would otherwise count as epic. It keeps the newest `GuildLevels.News.Keep` items (100) and deletes older ones. The
 feed goes to addons with the `NEWS` request (see `src/GuildLevelsAddon.cpp`); the GuildLevels
 addon keeps it in `GuildLevels.news` for a guild window to show.
 
