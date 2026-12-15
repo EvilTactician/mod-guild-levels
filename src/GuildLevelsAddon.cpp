@@ -8,7 +8,7 @@
  *                       :<guild Tithe this week>:<guild Tithe total>:<my Tithe this week> (copper)
  *                     UP:<level>:<perk name>    the guild just reached that level
  *                     K:<level>:<name>:<description> ... KEND
- *                     R:<name>,<week xp>,<total xp>;... ... REND
+ *                     R:<name>,<week xp>,<total xp>,<Tithe this week, copper>;... ... REND
  *                     N:<type>,<time>,<member>,<value>,<extra>,<text>,<text2>;... ... NEND:<server time>
  *                       newest first; type, value and extra as NewsType in GuildLevels.h. text is the
  *                       level's perk, the boss, the item or the achievement by name; text2 the
@@ -115,7 +115,7 @@ namespace
             std::string name;
             if (!sCharacterCache->GetCharacterNameByGuid(ObjectGuid::Create<HighGuid::Player>(guid), name))
                 continue;
-            rows.push_back(Acore::StringFormat("{},{},{}", name, stats.weekXp, stats.totalXp));
+            rows.push_back(Acore::StringFormat("{},{},{},{}", name, stats.weekXp, stats.totalXp, stats.weekCash));
         }
         SendRows(player, "R", rows, "REND");
     }

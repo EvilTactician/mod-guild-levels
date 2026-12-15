@@ -5,7 +5,8 @@
  * dungeon and raid bosses killed by a guild group, epic (GuildLevels.News.ItemQuality) items a
  * member looted, won in a roll or crafted, and achievements a member earned. Bots' loot and
  * achievements only count with GuildLevels.News.Bots. Items handed out by a master looter don't
- * make the news: the core stores them without any script hook.
+ * make the news: the core stores them without any script hook. With mod-guild-garden installed, its
+ * items stay out: its seeds take a quality colour per tier, so most would count as epic.
  *
  * Items arrive from map threads, so the feed sits behind its own mutex. New items are written
  * with the rest of the module's state every save interval, and each guild's older rows are
@@ -18,6 +19,10 @@
 #include "AchievementMgr.h"
 #include "CharacterCache.h"
 #include "Config.h"
+#if __has_include("GuildGardenApi.h")
+#include "GuildGardenApi.h"
+#define GUILD_LEVELS_GUILD_GARDEN 1
+#endif
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
@@ -72,6 +77,10 @@ namespace GuildLevels
             ItemTemplate const* proto = item->GetTemplate();
             if (!proto || proto->Quality < settings.itemQuality)
                 return;
+#ifdef GUILD_LEVELS_GUILD_GARDEN
+            if (GuildGardenApi::IsGardenItem(proto->ItemId))
+                return;
+#endif
             AddNews(player->GetGuildId(), type, player->GetGUID().GetCounter(), proto->ItemId, proto->Quality);
         }
     }
