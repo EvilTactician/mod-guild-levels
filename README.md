@@ -1,10 +1,10 @@
-# mod-guild-levels 2.0.2
+# mod-guild-levels 2.0.3
 
 <div align="center">
 
 ![Interface Version](https://img.shields.io/badge/Interface-30300-blue)
 ![WoW Version](https://img.shields.io/badge/WoW-3.3.5a-orange)
-[![Version](https://img.shields.io/badge/Version-2.0.2-green)](https://github.com/EvilTactician/mod-guild-levels)
+[![Version](https://img.shields.io/badge/Version-2.0.3-green)](https://github.com/EvilTactician/mod-guild-levels)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 </div>

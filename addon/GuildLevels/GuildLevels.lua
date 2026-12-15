@@ -7,7 +7,7 @@
 --                      :<guild Tithe this week>:<guild Tithe total>:<my Tithe this week>
 --                    UP:<level>:<perk name>   (the guild just levelled up)
 --                    K:<level>:<name>:<description> ... KEND
---                    R:<name>,<week>,<total>;... ... REND
+--                    R:<name>,<week>,<total>,<Tithe this week>;... ... REND
 --                    N:<type>,<time>,<member>,<value>,<extra>,<text>,<text2>;... ... NEND:<server time>
 --                      newest first. type 0 guild level (value level, text perk), 1 boss (value
 --                      encounter, extra difficulty, text boss, text2 instance), 2 item looted and
@@ -28,7 +28,7 @@ GuildLevels = {
     myWeek = 0, myTotal = 0,
     cashWeek = 0, cashTotal = 0, myCashWeek = 0,   -- Guild Tithe, copper
     perks = {},         -- in level order: { level, name, description }
-    roster = {},        -- { name, week, total }, most this week first
+    roster = {},        -- { name, week, total, cash }, most this week first; cash: Guild Tithe this week, copper
     news = {},          -- { type, time, who, value, extra, text, text2 }, newest first
     rewards = {},       -- always empty: this fork has no guild rewards
     noRewards = true,   -- for other addons (DragonUI): there is no rewards list to show
@@ -99,9 +99,10 @@ local function onMessage(message)
     elseif command == "R" then
         pendingRoster = pendingRoster or {}
         for row in rest:gmatch("[^;]+") do
-            local name, week, total = row:match("^([^,]+),(%d+),(%d+)$")
+            local name, week, total, cash = row:match("^([^,]+),(%d+),(%d+),?(%d*)$")
             if name then
-                pendingRoster[#pendingRoster + 1] = { name = name, week = tonumber(week), total = tonumber(total) }
+                pendingRoster[#pendingRoster + 1] = { name = name, week = tonumber(week), total = tonumber(total),
+                    cash = tonumber(cash) or 0 }
             end
         end
     elseif command == "REND" then

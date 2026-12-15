@@ -2,7 +2,7 @@
 ## Title: GuildLevels
 ## Notes: Your guild's level, guild XP, perks, news and contribution. Needs EvilTactician's mod-guild-levels on the realm.
 ## Author: buildthehomelab, EvilTactician
-## Version: 2.0.1
+## Version: 2.0.3
 ## OptionalDeps: DragonUI
 ## SavedVariablesPerCharacter: GuildLevelsDB
 
