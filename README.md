@@ -164,7 +164,6 @@ you rebuild that patch with another module's tool later, run this one on it agai
 needs Python 3 and [StormLib](https://github.com/ladislav-zezula/StormLib). Without the patch the
 two spells don't show in the spellbook; every other perk works without it.
 
-
 ### The addon
 
 `addon/GuildLevels` goes in `Interface/AddOns/GuildLevels`. It adds a side tab (a guild tabard with
